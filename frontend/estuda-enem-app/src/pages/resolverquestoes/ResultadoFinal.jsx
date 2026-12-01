@@ -1,6 +1,6 @@
 import React from "react";
 import EstatisticasGrid from "./EstastiticasGrid";
-import { letraCorreta } from "./useSessaoQuestoes";
+import { letraCorreta } from "./UseSessaoQuestoes";
 
 export default function ResultadoFinal({
   estatisticas,

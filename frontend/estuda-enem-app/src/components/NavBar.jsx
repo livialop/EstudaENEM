@@ -48,7 +48,7 @@ export default function NavBar({ variant = "default" }) {
 
         <nav className="center-link">
           <Link to="/simulados">Simulados</Link>
-          <Link to="/questoes">Questões</Link>
+          <Link to="/selecionarquest">Questões</Link>
           <Link to="/sobrenos">Sobre nós</Link>
         </nav>
 
