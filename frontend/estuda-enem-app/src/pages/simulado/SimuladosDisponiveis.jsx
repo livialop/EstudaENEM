@@ -1,46 +1,7 @@
 import React from "react";
 import CardSimulado from "./CardSimulado";
 
-const SIMULADOS = [
-  {
-    id: 1,
-    titulo: "Simulado ENEM 1",
-    questoes: 180,
-    duracao: "5h30min",
-    nivel: "Difícil",
-    icone: "",
-    cor: "azul",
-  },
-  {
-    id: 2,
-    titulo: "Simulado ENEM 2",
-    questoes: 180,
-    duracao: "5h30min",
-    nivel: "Difícil",
-    icone: "",
-    cor: "roxo",
-  },
-  {
-    id: 3,
-    titulo: "Simulado de Ciências Humanas",
-    questoes: 45,
-    duracao: "1h30min",
-    nivel: "Médio",
-    icone: "",
-    cor: "verde",
-  },
-  {
-    id: 4,
-    titulo: "Simulado de Linguagens",
-    questoes: 45,
-    duracao: "1h30min",
-    nivel: "Médio",
-    icone: "",
-    cor: "laranja",
-  },
-];
-
-export default function SimuladosDisponiveis({ simulados = SIMULADOS, onIniciar }) {
+export default function SimuladosDisponiveis({ simulados = [], onIniciar }) {
   return (
     <section className="sim-card sim-disponiveis">
       <header className="sim-secao__cabecalho">

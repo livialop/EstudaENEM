@@ -559,6 +559,40 @@
   to { transform: rotate(360deg); }
 }
 
+/* ===== Cronômetro do simulado ===== */
+.rq-cronometro {
+  text-align: center;
+}
+
+.rq-tempo {
+  margin: 8px 0 14px;
+  font-size: 28px;
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: var(--sim-azul, #2563eb);
+  font-variant-numeric: tabular-nums;
+}
+
+.rq-tempo--encerrado {
+  color: #dc2626;
+}
+
+.rq-barra--tempo {
+  margin-bottom: 14px;
+}
+
+.rq-tempo-esgotado {
+  margin-bottom: 14px;
+  padding: 12px 16px;
+  border: 1px solid #fecaca;
+  border-radius: 10px;
+  background: #fef2f2;
+  color: #991b1b;
+  font-size: 13px;
+  font-weight: 700;
+}
+
 /* ===== Responsivo ===== */
 @media (max-width: 900px) {
   .rq-layout {

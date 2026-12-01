@@ -382,9 +382,35 @@
   height: auto;
 }
 
+/* ===== Simulados por área ===== */
+.sim-areas-simulado__grade {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.sim-area-btn {
+  min-height: 64px;
+  border: 1px solid var(--sim-borda);
+  border-radius: 10px;
+  background: #fff;
+  color: #334155;
+  padding: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.sim-area-btn:hover {
+  border-color: var(--sim-azul);
+  color: var(--sim-azul);
+  background: var(--sim-azul-claro);
+}
+
 /* ===== Responsivo ===== */
 @media (max-width: 1100px) {
   .sim-disponiveis__grade { grid-template-columns: repeat(2, 1fr); }
+  .sim-areas-simulado__grade { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .simulado-colunas { grid-template-columns: 1fr; }
   .sim-recomendacao__imagem { display: none; }
 }
@@ -397,6 +423,7 @@
   .sim-hero__imagem { max-width: 80%; }
   .sim-resumo { grid-template-columns: 1fr; }
   .sim-disponiveis__grade { grid-template-columns: 1fr; }
+  .sim-areas-simulado__grade { grid-template-columns: 1fr; }
   .sim-ranking { flex-direction: column; }
   .sim-ranking__imagem { max-width: 70%; }
 }

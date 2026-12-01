@@ -11,6 +11,7 @@ import Selecionarquest from "./pages/Selecionarquest";
 import { AuthProvider } from "./pages/areausuario/AuthContext";
 import ProtectedRoute from "./pages/areausuario/ProtectedRoute";
 import ResolverQuestoes from "./pages/ResolverQuestoes";
+import ResolverSimulado from "./pages/ResolverSimulado";
 
 function App() {
   return (
@@ -30,7 +31,7 @@ function App() {
             <Route path="/simulados" element={<Simulado />} />
             <Route path="/selecionarquest" element={<Selecionarquest />} />
             <Route path="/questoes/resolver" element={<ResolverQuestoes />} />
-
+            <Route path="/simulado/resolver" element={<ResolverSimulado />} />
           </Route>
         </Routes>
       </BrowserRouter>
