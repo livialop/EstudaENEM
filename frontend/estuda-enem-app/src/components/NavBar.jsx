@@ -14,6 +14,7 @@ export default function NavBar({ variant = "default" }) {
     }
   }
 
+  // Barra de navegação compartilhada: muda conforme login, cadastro ou usuário autenticado.
   if (variant === "login" || variant === "register") {
     const isLogin = variant === "login";
 

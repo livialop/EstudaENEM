@@ -12,8 +12,9 @@ import { buscarQuestoes } from "../utils/simuladoService";
 import "../styles/AreaInicial.css";
 import "../styles/Selecionarquest.css";
 
-export default function Selecionarquest() {
+// Página de escolha: seleciona o ano da prova e a área antes de abrir as questões.
 
+export default function Selecionarquest() {
   const { logout } = useAuth();
   const navigate = useNavigate();
 

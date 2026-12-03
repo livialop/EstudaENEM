@@ -1,5 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
 
+// Contexto de autenticação: guarda usuário e token e compartilha login/logout entre páginas.
+
 const AuthContext = createContext(null);
 const STORAGE_KEY = "estudaenem_auth";
 

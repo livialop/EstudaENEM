@@ -1,3 +1,4 @@
+// Página central da aplicação: reúne os provedores e configura todas as rotas.
 import React from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Homepage from "./pages/Homepage";
@@ -30,7 +31,6 @@ function App() {
             <Route path="/simulados" element={<Simulado />} />
             <Route path="/selecionarquest" element={<Selecionarquest />} />
             <Route path="/questoes/resolver" element={<ResolverQuestoes />} />
-
           </Route>
         </Routes>
       </BrowserRouter>

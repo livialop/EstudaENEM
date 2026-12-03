@@ -22,6 +22,7 @@ import JoaoEnemImage from "../assets/Joao_ENEM.png";
 const AVATAR_PADRAO = "/images/avatar-padrao.png";
 const API_URL = import.meta.env.VITE_API_URL ?? "http://localhost:8080";
 
+// Página do usuário: mostra dados pessoais, foto e estatísticas de desempenho.
 export default function Perfil() {
   const { user, token, updateUser, logout } = useAuth();
   const fileInputRef = useRef(null);

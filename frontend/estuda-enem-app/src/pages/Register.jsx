@@ -31,3 +31,5 @@ export default function Register() {
     </>
   );
 }
+
+// Página de cadastro: cria novas contas e também evita acesso quando já autenticado.

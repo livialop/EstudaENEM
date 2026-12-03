@@ -11,6 +11,8 @@ import HistoricoSimulados from "./simulado/HistoricoSimulados";
 import { useAuth } from "./areausuario/AuthContext";
 import { Navigate } from "react-router-dom";
 
+// Página de simulados: reúne resumo, provas disponíveis e histórico do usuário.
+
 export default function Simulado() {
   const { isAuthenticated, isLoading, logout } = useAuth();
 

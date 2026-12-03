@@ -19,6 +19,7 @@ import { TAMANHO_BLOCO, useSessaoQuestoes } from "./resolverquestoes/UseSessaoQu
 
 import { useAuth } from "./areausuario/AuthContext";
 
+// Página de resolução: coordena filtros da URL, estados da sessão e componentes da prova.
 export default function ResolverQuestoes() {
   const { user, isAuthenticated, isLoading, logout } = useAuth();
   const navigate = useNavigate();

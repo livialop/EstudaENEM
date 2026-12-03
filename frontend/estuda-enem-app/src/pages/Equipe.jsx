@@ -25,3 +25,5 @@ export default function Equipe() {
     </>
   );
 }
+
+// Página pública Sobre nós: apresenta o projeto, os integrantes e o rodapé.

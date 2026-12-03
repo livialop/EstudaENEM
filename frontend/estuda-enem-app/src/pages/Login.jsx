@@ -10,6 +10,7 @@ import { Navigate } from "react-router-dom";
 export default function Login() {
   const { isAuthenticated, isLoading } = useAuth();
 
+  // Página de login: usuários já autenticados são enviados para a área inicial.
   if (isLoading) {
     return <div style={{ padding: 24, textAlign: "center" }}>Carregando...</div>;
   }

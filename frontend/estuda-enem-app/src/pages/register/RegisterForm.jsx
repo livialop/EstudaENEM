@@ -156,3 +156,5 @@ export default function RegisterForm() {
     </section>
   );
 }
+
+// Formulário de cadastro: valida as duas senhas e envia os dados para o backend.

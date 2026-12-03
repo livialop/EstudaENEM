@@ -8,6 +8,8 @@ import PerformanceCard from "./areainicial/PerformanceCard";
 import JourneySteps from "./areainicial/JourneySteps";
 import "../styles/AreaInicial.css";
 
+// Página principal do aluno: reúne atalhos, desempenho e a jornada de estudos.
+
 export default function Dashboard() {
   const { logout } = useAuth();
   const navigate = useNavigate();
