@@ -1,4 +1,4 @@
-import React from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Navigate, useNavigate, useSearchParams } from "react-router-dom";
 
 // Reaproveita tokens (:root) e a navbar da página de simulados.
@@ -18,16 +18,24 @@ import { rotuloArea } from "./resolverquestoes/constantes";
 import { TAMANHO_BLOCO, useSessaoQuestoes } from "./resolverquestoes/UseSessaoQuestoes";
 
 import { useAuth } from "./areausuario/AuthContext";
+import { salvarResultadoSimulado } from "../utils/simuladoService";
 
 // Página de resolução: coordena filtros da URL, estados da sessão e componentes da prova.
-export default function ResolverQuestoes() {
-  const { user, isAuthenticated, isLoading, logout } = useAuth();
+export default function ResolverQuestoes({
+  modoSimulado = false,
+  anoSimulado,
+  disciplinaSimulado,
+} = {}) {
+  const { token, isAuthenticated, isLoading, logout } = useAuth();
   const navigate = useNavigate();
   const [params] = useSearchParams();
 
   const provaId = params.get("prova_id");
-  const ano = params.get("ano");
-  const disciplinaParam = params.get("disciplina");
+  const ano = anoSimulado ?? params.get("ano");
+  const disciplinaParam =
+    disciplinaSimulado ?? params.get("disciplina");
+  const ehSimulado = modoSimulado || params.get("modo") === "simulado";
+  const idioma = params.get("idioma") || (ehSimulado ? "original" : null);
   // "todas" (ou ausente) = não filtra por disciplina
   const disciplina = !disciplinaParam || disciplinaParam === "todas" ? null : disciplinaParam;
 
@@ -37,8 +45,64 @@ export default function ResolverQuestoes() {
     provaId,
     ano,
     disciplina,
+    idioma,
     habilitado: isAuthenticated && temFiltroDeProva,
   });
+  const [salvamento, setSalvamento] = useState(null);
+  const ultimoEnvioRef = useRef(null);
+
+  const salvarResultado = useCallback(async () => {
+    if (!token || !ano) {
+      setSalvamento({
+        sessaoId: sessao.sessaoId,
+        status: "erro",
+        erro: "Não foi possível identificar sua sessão ou o ano da prova.",
+      });
+      return;
+    }
+
+    setSalvamento({ sessaoId: sessao.sessaoId, status: "salvando" });
+    try {
+      await salvarResultadoSimulado(token, {
+        sessao_id: sessao.sessaoId,
+        ano: Number(ano),
+        disciplina: disciplina ?? "todas",
+        respostas: Object.entries(sessao.respostas).map(
+          ([questaoId, resposta]) => ({
+            questao_id: Number(questaoId),
+            resposta,
+          })
+        ),
+      });
+      setSalvamento({ sessaoId: sessao.sessaoId, status: "salvo" });
+    } catch (erro) {
+      setSalvamento({
+        sessaoId: sessao.sessaoId,
+        status: "erro",
+        erro: erro.message,
+      });
+    }
+  }, [ano, disciplina, sessao.respostas, sessao.sessaoId, token]);
+
+  useEffect(() => {
+    if (
+      !ehSimulado ||
+      sessao.status !== "pronto" ||
+      sessao.fase !== "final" ||
+      ultimoEnvioRef.current === sessao.sessaoId
+    ) {
+      return;
+    }
+
+    ultimoEnvioRef.current = sessao.sessaoId;
+    salvarResultado();
+  }, [
+    ehSimulado,
+    salvarResultado,
+    sessao.fase,
+    sessao.sessaoId,
+    sessao.status,
+  ]);
 
   if (isLoading) {
     return <div style={{ padding: 24, textAlign: "center" }}>Carregando...</div>;
@@ -50,10 +114,11 @@ export default function ResolverQuestoes() {
 
   // Sem prova escolhida não há o que resolver: volta para a seleção.
   if (!temFiltroDeProva) {
-    return <Navigate to="/selecionarquest" replace />;
+    return <Navigate to={ehSimulado ? "/simulados" : "/selecionarquest"} replace />;
   }
 
-  const irParaSelecao = () => navigate("/selecionarquest");
+  const irParaSelecao = () =>
+    navigate(ehSimulado ? "/simulados" : "/selecionarquest");
   const irParaInicio = () => navigate("/areainicial");
 
   function abandonar() {
@@ -88,6 +153,10 @@ export default function ResolverQuestoes() {
           estatisticas={sessao.estatisticasFinal}
           questoes={sessao.questoesVistas}
           respostas={sessao.respostas}
+          salvamento={
+            salvamento?.sessaoId === sessao.sessaoId ? salvamento : null
+          }
+          onSalvarNovamente={salvarResultado}
           onTentarNovamente={sessao.tentarNovamente}
           onNovaSelecao={irParaSelecao}
           onVoltarInicio={irParaInicio}
@@ -141,7 +210,7 @@ export default function ResolverQuestoes() {
         {mostrarLateral && (
           <aside className="rq-lateral">
             <PainelProva
-              titulo={`Questões ENEM${ano ? ` ${ano}` : ""}`}
+              titulo={`${ehSimulado ? "Simulado" : "Questões"} ENEM${ano ? ` ${ano}` : ""}`}
               area={rotuloArea(disciplina)}
               posicao={sessao.posicao}
               total={sessao.pool.length}

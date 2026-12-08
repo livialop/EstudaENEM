@@ -1,46 +1,13 @@
-import React from "react";
+import { useState } from "react";
 import CardSimulado from "./CardSimulado";
 
-const SIMULADOS = [
-  {
-    id: 1,
-    titulo: "Simulado ENEM 1",
-    questoes: 180,
-    duracao: "5h30min",
-    nivel: "Difícil",
-    icone: "",
-    cor: "azul",
-  },
-  {
-    id: 2,
-    titulo: "Simulado ENEM 2",
-    questoes: 180,
-    duracao: "5h30min",
-    nivel: "Difícil",
-    icone: "",
-    cor: "roxo",
-  },
-  {
-    id: 3,
-    titulo: "Simulado de Ciências Humanas",
-    questoes: 45,
-    duracao: "1h30min",
-    nivel: "Médio",
-    icone: "",
-    cor: "verde",
-  },
-  {
-    id: 4,
-    titulo: "Simulado de Linguagens",
-    questoes: 45,
-    duracao: "1h30min",
-    nivel: "Médio",
-    icone: "",
-    cor: "laranja",
-  },
-];
+export default function SimuladosDisponiveis({
+  simulados = [],
+  onIniciar,
+}) {
+  const [mostrarTodos, setMostrarTodos] = useState(false);
+  const simuladosVisiveis = mostrarTodos ? simulados : simulados.slice(0, 4);
 
-export default function SimuladosDisponiveis({ simulados = SIMULADOS, onIniciar }) {
   return (
     <section className="sim-card sim-disponiveis">
       <header className="sim-secao__cabecalho">
@@ -51,19 +18,29 @@ export default function SimuladosDisponiveis({ simulados = SIMULADOS, onIniciar 
           </p>
         </div>
 
-        <button type="button" className="sim-link">
-          Ver todos os simulados <span aria-hidden="true">›</span>
-        </button>
+        {simulados.length > 4 && (
+          <button
+            type="button"
+            className="sim-link"
+            onClick={() => setMostrarTodos((atual) => !atual)}
+          >
+            {mostrarTodos ? "Mostrar menos" : "Ver todos os simulados"}
+            <span aria-hidden="true">›</span>
+          </button>
+        )}
       </header>
 
       <div className="sim-disponiveis__grade">
-        {simulados.map((simulado) => (
+        {simuladosVisiveis.map((simulado) => (
           <CardSimulado
             key={simulado.id}
             {...simulado}
             onIniciar={() => onIniciar?.(simulado)}
           />
         ))}
+        {simulados.length === 0 && (
+          <p role="status">Nenhum simulado disponível no momento.</p>
+        )}
       </div>
     </section>
   );

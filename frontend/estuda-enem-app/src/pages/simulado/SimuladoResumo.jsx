@@ -1,9 +1,8 @@
-import React from "react";
-
 export default function SimuladoResumo({
   realizados = 0,
   melhorResultado = 0,
   melhorSimulado = "Simulado ENEM 01",
+  carregando = false,
 }) {
   return (
     <section className="sim-resumo">
@@ -11,7 +10,7 @@ export default function SimuladoResumo({
         <span className="sim-resumo__icone" aria-hidden="true"></span>
         <div>
           <h2 className="sim-resumo__titulo">Simulados realizados</h2>
-          <p className="sim-resumo__valor">{realizados}</p>
+          <p className="sim-resumo__valor">{carregando ? "—" : realizados}</p>
           <p className="sim-resumo__nota">Desde que começou</p>
         </div>
       </article>
@@ -20,8 +19,12 @@ export default function SimuladoResumo({
         <span className="sim-resumo__icone" aria-hidden="true"></span>
         <div>
           <h2 className="sim-resumo__titulo">Melhor resultado</h2>
-          <p className="sim-resumo__valor">{melhorResultado}%</p>
-          <p className="sim-resumo__nota">{melhorSimulado}</p>
+          <p className="sim-resumo__valor">
+            {carregando ? "—" : `${melhorResultado}%`}
+          </p>
+          <p className="sim-resumo__nota">
+            {carregando ? "Carregando resultados..." : melhorSimulado}
+          </p>
         </div>
       </article>
     </section>

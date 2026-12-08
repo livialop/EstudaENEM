@@ -77,7 +77,7 @@ export default function Selecionarquest() {
       <TopBar />
 
       <div className="dash-body">
-        <Sidebar onSair={handleLogout} />
+        <Sidebar activeItem="Questões" onSair={handleLogout} />
 
         <main className="dash-main">
           <div className="dash-card sel-panel">

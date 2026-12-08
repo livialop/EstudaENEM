@@ -1,5 +1,3 @@
-import React from "react";
-
 export default function PainelProva({
   titulo,
   area,
@@ -21,12 +19,14 @@ export default function PainelProva({
             {posicao} de {total}
           </dd>
         </div>
-        <div>
-          <dt>Bloco</dt>
-          <dd>
-            {bloco} de {totalBlocos}
-          </dd>
-        </div>
+        {totalBlocos && (
+          <div>
+            <dt>Bloco</dt>
+            <dd>
+              {bloco} de {totalBlocos}
+            </dd>
+          </div>
+        )}
       </dl>
 
       <button type="button" className="rq-abandonar" onClick={onAbandonar}>

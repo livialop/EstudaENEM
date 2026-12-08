@@ -1,15 +1,16 @@
-import React from "react";
-
 export default function NavegadorBloco({
   questoes,
   atual,
   respostas,
   marcadas,
   onIrPara,
+  titulo = "Neste bloco",
+  ariaLabel = "Questões deste bloco",
+  contexto = "do bloco",
 }) {
   return (
-    <section className="sim-card rq-navegador" aria-label="Questões deste bloco">
-      <h2 className="rq-navegador__titulo">Neste bloco</h2>
+    <section className="sim-card rq-navegador" aria-label={ariaLabel}>
+      <h2 className="rq-navegador__titulo">{titulo}</h2>
 
       <ol className="rq-navegador__lista">
         {questoes.map((questao, indice) => {
@@ -18,7 +19,7 @@ export default function NavegadorBloco({
           const ativa = indice === atual;
 
           const descricao = [
-            `Questão ${indice + 1} do bloco`,
+            `Questão ${indice + 1} ${contexto}`,
             respondida ? "respondida" : "em branco",
             marcada ? "marcada para revisão" : null,
             ativa ? "atual" : null,
