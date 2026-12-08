@@ -55,7 +55,7 @@ export default function NavBar({ variant = "default" }) {
 
         <div className="dash-navbar__actions">
           <Link to="/areausuario" className="dash-user-btn">
-            Olá, {user?.nome ?? "Fulano"}
+            Olá, {user?.nome || "Aluno"}
             <ChevronDown size={16} />
           </Link>
         </div>

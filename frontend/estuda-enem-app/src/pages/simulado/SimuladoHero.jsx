@@ -1,4 +1,6 @@
 import React from "react";
+import { Play } from "lucide-react";
+import JoaoEnemImage from "../../assets/Joao_ENEM.png";
 
 export default function SimuladoHero({ onIniciar }) {
   return (
@@ -17,14 +19,14 @@ export default function SimuladoHero({ onIniciar }) {
         </p>
 
         <button type="button" className="sim-btn sim-btn--primario" onClick={onIniciar}>
-          <span aria-hidden="true">▶</span> Iniciar simulado
+          <Play size={15} aria-hidden="true" /> Iniciar simulado
         </button>
       </div>
 
       <img
         className="sim-hero__imagem"
-        src="/assets/estudante-simulado.png"
-        alt="Estudante fazendo um simulado no notebook"
+        src={JoaoEnemImage}
+        alt="João ENEM ilustrando a área de simulados"
       />
     </section>
   );

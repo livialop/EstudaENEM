@@ -5,8 +5,8 @@ import {
 import { useNavigate, Link } from "react-router-dom";
 import { useAuth } from "../areausuario/AuthContext";
 
-export default function TopBar({ nome = "Fulano" }) {
-  const { logout } = useAuth();
+export default function TopBar() {
+  const { user, logout } = useAuth();
   const navigate = useNavigate();
 
   function handleLogout() {
@@ -35,7 +35,7 @@ export default function TopBar({ nome = "Fulano" }) {
 
       <div className="dash-navbar__actions">
         <Link to="/areausuario" className="dash-user-btn">
-          Olá, {nome}
+          Olá, {user?.nome || "Aluno"}
           <ChevronDown size={16} />
         </Link>
       </div>

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { BookOpenCheck, ClipboardList, Brain, Languages } from "lucide-react";
 import CardSimulado from "./CardSimulado";
 
 export default function SimuladosDisponiveis({
