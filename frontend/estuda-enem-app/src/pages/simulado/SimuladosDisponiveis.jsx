@@ -1,4 +1,5 @@
 import React from "react";
+import { BookOpenCheck, ClipboardList, Brain, Languages } from "lucide-react";
 import CardSimulado from "./CardSimulado";
 
 const SIMULADOS = [
@@ -8,7 +9,7 @@ const SIMULADOS = [
     questoes: 180,
     duracao: "5h30min",
     nivel: "Difícil",
-    icone: "",
+    icone: BookOpenCheck,
     cor: "azul",
   },
   {
@@ -17,7 +18,7 @@ const SIMULADOS = [
     questoes: 180,
     duracao: "5h30min",
     nivel: "Difícil",
-    icone: "",
+    icone: ClipboardList,
     cor: "roxo",
   },
   {
@@ -26,7 +27,7 @@ const SIMULADOS = [
     questoes: 45,
     duracao: "1h30min",
     nivel: "Médio",
-    icone: "",
+    icone: Brain,
     cor: "verde",
   },
   {
@@ -35,7 +36,7 @@ const SIMULADOS = [
     questoes: 45,
     duracao: "1h30min",
     nivel: "Médio",
-    icone: "",
+    icone: Languages,
     cor: "laranja",
   },
 ];

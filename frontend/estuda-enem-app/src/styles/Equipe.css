@@ -191,7 +191,7 @@
 
 .sobre-projeto-item {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 20px;
   padding: 20px;
   border: 1px solid #e2e8f0;
@@ -201,14 +201,12 @@
 
 .sobre-projeto-icone {
   flex-shrink: 0;
-  width: 64px;
-  height: 64px;
+  width: 40px;
+  height: 40px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 8px;
-  background-color: #eff6ff;
-  font-size: 30px;
+  color: #2563eb;
 }
 
 .sobre-projeto-texto h3 {

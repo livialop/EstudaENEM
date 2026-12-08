@@ -26,7 +26,6 @@
 #root {
   display: flex;
   flex-direction: column;
-  justify-content: center;
 }
 body {
   font-family: var(--font);
@@ -337,18 +336,18 @@ color: white;
 }
 
 .feature-card__icon {
-  width: 44px;
-  height: 44px;
-  border-radius: 10px;
+  width: 40px;
+  height: 40px;
   display: flex;
   align-items: center;
   justify-content: center;
   margin-bottom: 16px;
+  color: #2563eb;
 }
 
 .feature-card__icon svg {
-  width: 22px;
-  height: 22px;
+  width: 30px;
+  height: 30px;
 }
 
 .feature-card h3 {
