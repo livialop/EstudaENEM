@@ -2,12 +2,13 @@ import React from "react";
 import {
   ChevronDown,
 } from "lucide-react";
-import { useNavigate, Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../areausuario/AuthContext";
 
 export default function TopBar() {
-  const { user, logout } = useAuth();
+  const { user, logout, isAuthenticated } = useAuth();
   const navigate = useNavigate();
+  const logoRoute = isAuthenticated ? "/areainicial" : "/";
 
   function handleLogout() {
     try {
@@ -20,9 +21,9 @@ export default function TopBar() {
   return (
     <header className="topbar">
       <div className="logo">
-        <a onClick={() => navigate("/")}>
+        <Link to={logoRoute}>
           Estuda<span>ENEM</span>
-        </a>
+        </Link>
       </div>
 
       <div className="center-link">

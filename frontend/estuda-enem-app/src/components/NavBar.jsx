@@ -5,6 +5,7 @@ import { useAuth } from "../pages/areausuario/AuthContext";
 export default function NavBar({ variant = "default" }) {
   const { isAuthenticated, user, logout } = useAuth();
   const navigate = useNavigate();
+  const logoRoute = isAuthenticated ? "/areainicial" : "/";
 
   function handleLogout() {
     try {
@@ -21,7 +22,7 @@ export default function NavBar({ variant = "default" }) {
     return (
       <header className="topbar">
         <div className="logo">
-          <Link to="/">
+          <Link to={logoRoute}>
             Estuda<span>ENEM</span>
           </Link>
         </div>
@@ -42,7 +43,7 @@ export default function NavBar({ variant = "default" }) {
     return (
       <header className="topbar">
         <div className="logo">
-          <Link to="/">
+          <Link to={logoRoute}>
             Estuda<span>ENEM</span>
           </Link>
         </div>
@@ -66,7 +67,7 @@ export default function NavBar({ variant = "default" }) {
   return (
     <header className="topbar">
       <div className="logo">
-        <Link to="/">
+        <Link to={logoRoute}>
           Estuda<span>ENEM</span>
         </Link>
       </div>
