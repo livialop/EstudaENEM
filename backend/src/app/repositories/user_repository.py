@@ -1,7 +1,5 @@
-from fastapi import Depends
 from sqlmodel import Session, select
 from models.model import Usuario
-from database.database import get_session
 
 # Repository serve para acesso ao banco
 
@@ -10,7 +8,7 @@ from database.database import get_session
 
 def buscar_por_email(
         email: str, 
-        session: Session = Depends(get_session)
+        session: Session
 ) -> Usuario | None:
 
     return session.scalar(
@@ -21,7 +19,7 @@ def criar_user(
         nome: str, 
         email: str, 
         senha_hash: str, 
-        session: Session = Depends(get_session)
+        session: Session
 ) -> Usuario:
 
     usuario = Usuario(
@@ -39,7 +37,7 @@ def criar_user(
 
 def atualizar(
         usuario: Usuario,
-        session: Session = Depends(get_session)
+        session: Session
 ) -> Usuario:
 
     session.add(usuario)

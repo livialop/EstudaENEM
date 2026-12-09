@@ -4,6 +4,48 @@ from sqlmodel import Session, select
 from models.model import Provas, Questoes, SimuladoResultado
 
 
+def buscar_prova_por_ano(session: Session, ano: int) -> Provas | None:
+    return session.exec(select(Provas).where(Provas.ano == ano)).first()
+
+
+def buscar_resultado_por_sessao(
+    session: Session,
+    usuario_id: int,
+    sessao_id: str,
+) -> SimuladoResultado | None:
+    consulta = select(SimuladoResultado).where(
+        SimuladoResultado.usuario_id == usuario_id,
+        SimuladoResultado.sessao_id == sessao_id,
+    )
+    return session.exec(consulta).first()
+
+
+def buscar_questoes_para_simulado(
+    session: Session,
+    prova_id: int,
+    disciplina: str,
+) -> list[Questoes]:
+    consulta = (
+        select(Questoes)
+        .where(Questoes.prova_id == prova_id)
+        .where(Questoes.alternativas.any())
+        .where(Questoes.idioma.is_(None))
+    )
+    if disciplina != "todas":
+        consulta = consulta.where(Questoes.disciplina == disciplina)
+    return list(session.exec(consulta).all())
+
+
+def salvar_resultado_simulado(
+    session: Session,
+    resultado: SimuladoResultado,
+) -> SimuladoResultado:
+    session.add(resultado)
+    session.commit()
+    session.refresh(resultado)
+    return resultado
+
+
 def buscar_questoes(
     session: Session,
     prova_id: int | None = None,

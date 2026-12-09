@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Navigate, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "./AuthContext";
+import { autenticarUsuario } from "../../utils/authService";
 
 export default function Login() {
   const { isAuthenticated, login } = useAuth();
@@ -11,7 +12,7 @@ export default function Login() {
   const [erro, setErro] = useState("");
 
   if (isAuthenticated) {
-    return <Navigate to="/" replace />;
+    return <Navigate to="/areainicial" replace />;
   }
 
   async function handleSubmit(event) {
@@ -19,18 +20,9 @@ export default function Login() {
     setErro("");
 
     try {
-      const response = await fetch("/api/auth/login", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, senha }),
-      });
-      if (!response.ok) {
-        throw new Error("Credenciais inválidas");
-      }
-
-      const { user, token } = await response.json();
+      const { user, token } = await autenticarUsuario(email, senha);
       login(user, token);
-      const destino = location.state?.from?.pathname ?? "/perfil";
+      const destino = location.state?.from?.pathname ?? "/areainicial";
       navigate(destino, { replace: true });
     } catch (error) {
       setErro(error instanceof Error ? error.message : "Não foi possível entrar");

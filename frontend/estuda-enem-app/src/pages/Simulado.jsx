@@ -19,7 +19,7 @@ import {
 // Página de simulados: reúne resumo, provas disponíveis e histórico do usuário.
 
 export default function Simulado() {
-  const { isAuthenticated, isLoading, logout, token } = useAuth();
+  const { isAuthenticated, isLoading, token } = useAuth();
   const navigate = useNavigate();
   const [provas, setProvas] = useState([]);
   const [resultados, setResultados] = useState([]);
@@ -125,7 +125,10 @@ export default function Simulado() {
       <NavBar />
 
       <div className="simulado-layout">
-        <Sidebar activeItem="Simulado" onSair={logout} />
+        <Sidebar
+          activeItem="Simulado"
+          onSair={() => navigate("/areainicial")}
+        />
 
         <main className="simulado-content">
           <SimuladoHero onIniciar={iniciarSelecao} />

@@ -1,6 +1,6 @@
 from ..repositories.user_repository import atualizar
 from ..dto.usuariosDto import UsuarioUpdate
-from fastapi import HTTPException, status
+from ..domain_exceptions import PermissaoNegada, UsuarioNaoEncontrado
 from models.model import Usuario
 from sqlmodel import Session
 
@@ -27,10 +27,7 @@ def inativar_usuario_service(
 ) -> Usuario:
 
     if usuario.email != email:
-        raise HTTPException(
-            status_code=status.HTTP_403_FORBIDDEN,
-            detail="Permissão negada."
-        )
+        raise PermissaoNegada("Permissão negada.")
 
     usuario_para_inativar = buscar_por_email(
         email=email,
@@ -38,10 +35,7 @@ def inativar_usuario_service(
     )
 
     if not usuario_para_inativar:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
-            detail="Usuário não encontrado"
-        )
+        raise UsuarioNaoEncontrado("Usuário não encontrado.")
 
     usuario.ativo = False
 

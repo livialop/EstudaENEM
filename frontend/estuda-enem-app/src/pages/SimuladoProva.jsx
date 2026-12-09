@@ -39,7 +39,7 @@ export default function SimuladoProva() {
 }
 
 function ProvaSimulado({ ano, disciplina }) {
-  const { token, isAuthenticated, isLoading, logout } = useAuth();
+  const { token, isAuthenticated, isLoading } = useAuth();
   const navigate = useNavigate();
   const sessao = useSessaoSimulado({
     ano,
@@ -111,7 +111,7 @@ function ProvaSimulado({ ano, disciplina }) {
 
   function abandonar() {
     if (window.confirm("Deseja abandonar o simulado? Seu progresso será perdido.")) {
-      navigate("/simulados");
+      navigate("/areainicial");
     }
   }
 
@@ -237,7 +237,7 @@ function ProvaSimulado({ ano, disciplina }) {
               )}
             </div>
 
-            <button type="button" className="rq-sair" onClick={logout}>
+            <button type="button" className="rq-sair" onClick={abandonar}>
               <span aria-hidden="true">⎋</span> Sair
             </button>
           </aside>
