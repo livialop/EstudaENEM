@@ -27,6 +27,7 @@ export default function Perfil() {
   const { user, token, updateUser, logout } = useAuth();
   const fileInputRef = useRef(null);
   const [modalAberto, setModalAberto] = useState(false);
+  const [erro, setErro] = useState("");
   const [stats, setStats] = useState({
     aproveitamento: 0,
     questoesRespondidas: 0,
@@ -39,34 +40,53 @@ export default function Perfil() {
   useEffect(() => {
     if (!token) return;
 
-    const headers = { Authorization: `Bearer ${token}` };
+    const controller = new AbortController();
+    const headers = {
+      Authorization: `Bearer ${token}`,
+    };
 
-    Promise.all([
-      fetch(`${API_URL}/usuarios/me`, { headers }),
-      fetch(`${API_URL}/usuarios/me/desempenho`, { headers }),
-    ])
-      .then(async ([resUsuario, resStats]) => {
-        if (resUsuario.ok) {
-          const dados = await resUsuario.json();
-          updateUser({
-            nome: dados.nome,
-            email: dados.email,
-            avatarUrl: dados.foto_url || null,
-            stats: stats,
-          });
+    async function carregarPerfil() {
+      try {
+        const [resUsuario, resStats] = await Promise.all([
+          fetch(`${API_URL}/usuarios/me`, { headers, signal: controller.signal }),
+          fetch(`${API_URL}/usuarios/me/desempenho`, { headers, signal: controller.signal }),
+        ]);
+        if (!resUsuario.ok || !resStats.ok) {
+          throw new Error("Não foi possível carregar os dados do perfil.");
         }
-        if (resStats.ok) {
-          const dados = await resStats.json();
-          setStats(dados);
-          updateUser({ stats: dados });
+
+        const [dadosUsuario, dadosStats] = await Promise.all([
+          resUsuario.json(),
+          resStats.json(),
+        ]);
+        const statsPerfil = {
+          aproveitamento: dadosStats.aproveitamento,
+          questoesRespondidas: dadosStats.questoes_respondidas,
+          acertos: dadosStats.acertos,
+          erros: dadosStats.erros,
+          tempoEstudoMinutos: dadosStats.tempo_estudo_minutos,
+          evolucao: dadosStats.evolucao,
+        };
+        setStats(statsPerfil);
+        updateUser({
+          nome: dadosUsuario.nome,
+          email: dadosUsuario.email,
+          stats: statsPerfil,
+        });
+      } catch (error) {
+        if (!controller.signal.aborted) {
+          setErro(error instanceof Error ? error.message : "Erro ao carregar o perfil.");
         }
-      })
-      .catch(() => {});
-  }, [token]);
+      }
+    }
+
+    carregarPerfil();
+    return () => controller.abort();
+  }, [token, updateUser]);
 
   async function salvarNoBackend(partial) {
     if (!token) return;
-    await fetch(`${API_URL}/usuarios/me`, {
+    const response = await fetch(`${API_URL}/usuarios/me`, {
       method: "PATCH",
       headers: {
         Authorization: `Bearer ${token}`,
@@ -74,6 +94,10 @@ export default function Perfil() {
       },
       body: JSON.stringify(partial),
     });
+    if (!response.ok) {
+      throw new Error("Não foi possível salvar as alterações do perfil.");
+    }
+    return response.json();
   }
 
   function handleFotoChange(event) {
@@ -107,6 +131,7 @@ export default function Perfil() {
       </div>
 
       <div className="perfil-content">
+        {erro && <p role="alert">{erro}</p>}
         <div className="perfil-heading-row">
           <h1>Meu perfil</h1>
           <div className="perfil-session">
@@ -251,10 +276,15 @@ export default function Perfil() {
           nomeAtual={user?.nome}
           emailAtual={user?.email}
           onClose={() => setModalAberto(false)}
-          onSave={(dados) => {
-            updateUser(dados);
-            salvarNoBackend({ nome: dados.nome });
-            setModalAberto(false);
+          onSave={async (dados) => {
+            try {
+              const atualizado = await salvarNoBackend({ nome: dados.nome });
+              updateUser({ nome: atualizado.nome, email: atualizado.email });
+              setErro("");
+              setModalAberto(false);
+            } catch (error) {
+              setErro(error instanceof Error ? error.message : "Erro ao salvar o perfil.");
+            }
           }}
         />
       )}

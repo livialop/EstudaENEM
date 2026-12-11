@@ -142,6 +142,14 @@ Métodos importantes:
 - `salvarNoBackend(partial)`: atualiza dados do usuário com `PATCH /usuarios/me`.
 
 Os dados de perfil vêm de `GET /usuarios/me`, e as estatísticas vêm de `GET /usuarios/me/desempenho`.
+O endpoint de desempenho agrega os resultados de simulados salvos. O tempo de estudo permanece em zero enquanto a API não registrar duração das sessões.
+
+### Área inicial e autenticação
+
+- `GET /area_inicial`: retorna o usuário autenticado e seu resumo de desempenho para o dashboard.
+- `POST /auth/login`: recebe `username` e `password` como formulário URL-encoded e retorna `access_token`.
+
+O serviço `src/utils/authService.js` centraliza o login e a consulta de `GET /usuarios/me`, compartilhada pelos formulários de entrada.
 
 ## Estrutura de estilos
 

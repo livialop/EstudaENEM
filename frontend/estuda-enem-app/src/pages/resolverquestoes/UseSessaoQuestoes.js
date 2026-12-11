@@ -3,6 +3,16 @@ import { buscarQuestoes } from "../../utils/simuladoService";
 
 export const TAMANHO_BLOCO = 5;
 
+function gerarSessaoId() {
+  if (globalThis.crypto?.randomUUID) return globalThis.crypto.randomUUID();
+
+  return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, (caractere) => {
+    const aleatorio = Math.floor(Math.random() * 16);
+    const valor = caractere === "x" ? aleatorio : (aleatorio & 0x3) | 0x8;
+    return valor.toString(16);
+  });
+}
+
 // Fisher-Yates
 export function embaralhar(lista) {
   const copia = [...lista];
@@ -46,12 +56,18 @@ export function calcularEstatisticas(questoes, respostas) {
  * Estado completo da sessão de prática:
  * busca UMA vez, embaralha, e entrega as questões em blocos de 5.
  */
-export function useSessaoQuestoes({ provaId, ano, disciplina, habilitado = true }) {
-  const [status, setStatus] = useState("carregando"); // carregando | erro | vazio | pronto
-  const [erro, setErro] = useState("");
+export function useSessaoQuestoes({
+  provaId,
+  ano,
+  disciplina,
+  idioma,
+  habilitado = true,
+}) {
+  const [resultadoCarregamento, setResultadoCarregamento] = useState(null);
   const [todas, setTodas] = useState([]);
   const [pool, setPool] = useState([]);
   const [tentativa, setTentativa] = useState(0);
+  const [sessaoId, setSessaoId] = useState(gerarSessaoId);
 
   const [fase, setFase] = useState("questao"); // questao | resumoBloco | final
   const [bloco, setBloco] = useState(0);
@@ -59,6 +75,20 @@ export function useSessaoQuestoes({ provaId, ano, disciplina, habilitado = true 
   const [rascunhos, setRascunhos] = useState({}); // alternativa clicada, ainda não confirmada
   const [respostas, setRespostas] = useState({}); // alternativa confirmada
   const [marcadas, setMarcadas] = useState({});
+  const chaveCarregamento = JSON.stringify([
+    provaId,
+    ano,
+    disciplina,
+    idioma,
+    habilitado,
+    tentativa,
+  ]);
+  const resultadoAtual =
+    resultadoCarregamento?.chave === chaveCarregamento
+      ? resultadoCarregamento
+      : null;
+  const status = resultadoAtual?.status ?? "carregando";
+  const erro = resultadoAtual?.erro ?? "";
 
   const zerarProgresso = useCallback(() => {
     setFase("questao");
@@ -73,11 +103,17 @@ export function useSessaoQuestoes({ provaId, ano, disciplina, habilitado = true 
     if (!habilitado) return undefined;
 
     const controlador = new AbortController();
-    setStatus("carregando");
-    setErro("");
 
-    buscarQuestoes({ provaId, ano, disciplina, signal: controlador.signal })
+    buscarQuestoes({
+      provaId,
+      ano,
+      disciplina,
+      idioma,
+      signal: controlador.signal,
+    })
       .then((dados) => {
+        if (controlador.signal.aborted) return;
+
         const lista = Array.isArray(dados) ? dados : [];
 
         const validas = lista.filter(
@@ -92,16 +128,32 @@ export function useSessaoQuestoes({ provaId, ano, disciplina, habilitado = true 
         setTodas(filtradas);
         setPool(embaralhar(filtradas));
         zerarProgresso();
-        setStatus(filtradas.length ? "pronto" : "vazio");
+        setResultadoCarregamento({
+          chave: chaveCarregamento,
+          status: filtradas.length ? "pronto" : "vazio",
+          erro: "",
+        });
       })
       .catch((e) => {
         if (e.name === "AbortError") return;
-        setErro(e.message || "Erro inesperado ao carregar as questões.");
-        setStatus("erro");
+        setResultadoCarregamento({
+          chave: chaveCarregamento,
+          status: "erro",
+          erro: e.message || "Erro inesperado ao carregar as questões.",
+        });
       });
 
     return () => controlador.abort();
-  }, [provaId, ano, disciplina, habilitado, tentativa, zerarProgresso]);
+  }, [
+    provaId,
+    ano,
+    disciplina,
+    idioma,
+    habilitado,
+    tentativa,
+    chaveCarregamento,
+    zerarProgresso,
+  ]);
 
   const questoesBloco = useMemo(
     () => pool.slice(bloco * TAMANHO_BLOCO, (bloco + 1) * TAMANHO_BLOCO),
@@ -170,6 +222,7 @@ export function useSessaoQuestoes({ provaId, ano, disciplina, habilitado = true 
 
   const tentarNovamente = useCallback(() => {
     setPool(embaralhar(todas));
+    setSessaoId(gerarSessaoId());
     zerarProgresso();
   }, [todas, zerarProgresso]);
 
@@ -178,6 +231,7 @@ export function useSessaoQuestoes({ provaId, ano, disciplina, habilitado = true 
   return {
     status,
     erro,
+    sessaoId,
     fase,
     pool,
     bloco,

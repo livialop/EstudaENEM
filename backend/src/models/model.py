@@ -146,3 +146,24 @@ class Respostas_Usuario(SQLModel, table=True):
     usuario: Optional["Usuario"] = Relationship(back_populates="respostas_usuario")
     questao: Optional["Questoes"] = Relationship(back_populates="respostas_usuario")
 
+
+class SimuladoResultado(SQLModel, table=True):
+    __tablename__ = "simulado_resultados"
+    __table_args__ = (
+        UniqueConstraint(
+            "usuario_id",
+            "sessao_id",
+            name="uq_simulado_resultado_usuario_sessao",
+        ),
+    )
+
+    id: int | None = Field(default=None, primary_key=True)
+    usuario_id: int = Field(foreign_key="usuarios.id")
+    prova_id: int = Field(foreign_key="provas.id")
+    sessao_id: str = Field(max_length=36)
+    disciplina: str = Field(max_length=100)
+    total_questoes: int
+    acertos: int
+    percentual: int
+    data_conclusao: datetime.datetime = Field(default_factory=utc)
+

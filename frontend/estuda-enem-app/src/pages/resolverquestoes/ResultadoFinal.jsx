@@ -1,4 +1,3 @@
-import React from "react";
 import EstatisticasGrid from "./EstastiticasGrid";
 import { letraCorreta } from "./UseSessaoQuestoes";
 
@@ -6,6 +5,8 @@ export default function ResultadoFinal({
   estatisticas,
   questoes,
   respostas,
+  salvamento,
+  onSalvarNovamente,
   onTentarNovamente,
   onNovaSelecao,
   onVoltarInicio,
@@ -18,6 +19,27 @@ export default function ResultadoFinal({
       <p className="rq-resumo__texto">
         Você acertou {estatisticas.acertos} de {estatisticas.total} questões.
       </p>
+
+      {salvamento?.status === "salvando" && (
+        <p role="status">Salvando seu resultado no histórico...</p>
+      )}
+      {salvamento?.status === "salvo" && (
+        <p role="status">Seu resultado foi salvo no histórico.</p>
+      )}
+      {salvamento?.status === "erro" && (
+        <div role="alert">
+          <p>
+            {salvamento.erro || "Não foi possível salvar seu resultado."}
+          </p>
+          <button
+            type="button"
+            className="sim-btn sim-btn--secundario"
+            onClick={onSalvarNovamente}
+          >
+            Tentar salvar novamente
+          </button>
+        </div>
+      )}
 
       <EstatisticasGrid estatisticas={estatisticas} />
 

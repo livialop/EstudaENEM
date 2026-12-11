@@ -1,6 +1,10 @@
 import { BookOpen } from "lucide-react";
 
-export default function GoToQuestions({ disabled, onClick }) {
+export default function GoToQuestions({
+  disabled,
+  onClick,
+  label = "Ir para questões",
+}) {
   return (
     <button
       type="button"
@@ -9,7 +13,7 @@ export default function GoToQuestions({ disabled, onClick }) {
       onClick={onClick}
     >
       <BookOpen size={14} />
-      Ir para questões
+      {label}
     </button>
   );
 }

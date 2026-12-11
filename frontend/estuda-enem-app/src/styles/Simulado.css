@@ -142,6 +142,8 @@
   width: 320px;
   max-width: 45%;
   height: auto;
+  transform: scale(1.2);
+  transform-origin: right center;
 }
 
 /* ===== Resumo ===== */
@@ -159,7 +161,6 @@
 }
 
 .sim-resumo__icone {
-  font-size: 26px;
   width: 48px;
   height: 48px;
   border-radius: 10px;
@@ -167,6 +168,7 @@
   display: grid;
   place-items: center;
   flex-shrink: 0;
+  color: var(--sim-azul);
 }
 
 .sim-resumo__titulo {
@@ -208,13 +210,13 @@
   border-radius: 8px;
   display: grid;
   place-items: center;
-  font-size: 16px;
+  color: var(--sim-azul);
 }
 
-.sim-card-simulado__icone--azul { background: #e0ecff; }
-.sim-card-simulado__icone--roxo { background: #f0e6ff; }
-.sim-card-simulado__icone--verde { background: #e2f7e8; }
-.sim-card-simulado__icone--laranja { background: #fff0dd; }
+.sim-card-simulado__icone--azul { background: #e0ecff; color: #2563eb; }
+.sim-card-simulado__icone--roxo { background: #f0e6ff; color: #7c3aed; }
+.sim-card-simulado__icone--verde { background: #e2f7e8; color: #16a34a; }
+.sim-card-simulado__icone--laranja { background: #fff0dd; color: #ea580c; }
 
 .sim-card-simulado__titulo {
   font-size: 13px;
@@ -237,6 +239,11 @@
   display: flex;
   align-items: center;
   gap: 6px;
+}
+
+.sim-card-simulado__info svg {
+  flex-shrink: 0;
+  color: var(--sim-azul);
 }
 
 /* ===== Colunas ===== */

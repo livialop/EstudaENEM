@@ -1,4 +1,3 @@
-import React from "react";
 import {
   MessageCircle,
   Globe2,
@@ -6,32 +5,31 @@ import {
   Calculator,
 } from "lucide-react";
 
-export default function PerformanceCard() {
-
+export default function PerformanceCard({ desempenho, carregando, erro }) {
   const subjects = [
     {
       label: "Linguagens",
-      value: 68,
+      value: desempenho?.por_area?.linguagens ?? 0,
       icon: MessageCircle,
     },
     {
       label: "Ciências Humanas",
-      value: 50,
+      value: desempenho?.por_area?.["ciencias-humanas"] ?? 0,
       icon: Globe2,
     },
     {
       label: "Ciências da Natureza",
-      value: 20,
+      value: desempenho?.por_area?.["ciencias-natureza"] ?? 0,
       icon: Atom,
     },
     {
       label: "Matemática",
-      value: 82,
+      value: desempenho?.por_area?.matematica ?? 0,
       icon: Calculator,
     },
   ];
 
-  const overall = 55;
+  const overall = desempenho?.aproveitamento;
 
   return (
     <section className="dash-card dash-performance">
@@ -39,7 +37,6 @@ export default function PerformanceCard() {
       <h2>Desempenho geral</h2>
 
       <div className="dash-performance__body">
-
         <div
           className="dash-donut"
           style={{
@@ -47,8 +44,13 @@ export default function PerformanceCard() {
           }}
         >
           <div className="dash-donut__hole">
-
-            <strong>{overall}%</strong>
+            <strong>
+              {carregando
+                ? "..."
+                : overall === undefined
+                  ? "—"
+                  : `${overall}%`}
+            </strong>
 
             <small>
               de aproveitamento
@@ -58,33 +60,22 @@ export default function PerformanceCard() {
         </div>
 
         <ul className="dash-performance__list">
-
           {subjects.map(
             ({ label, value, icon: Icon }) => (
-
               <li key={label}>
-
                 <span className="dash-performance__label">
-
                   <Icon size={15} />
-
                   {label}
-
                 </span>
-
                 <span className="dash-performance__value">
-                  {value}%
+                  {carregando ? "..." : desempenho ? `${value}%` : "—"}
                 </span>
-
               </li>
-
             )
           )}
-
         </ul>
-
       </div>
-
+      {erro && <p role="alert">{erro}</p>}
     </section>
   );
 }

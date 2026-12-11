@@ -29,3 +29,43 @@ export async function buscarQuestoes({
 
   return resposta.json();
 }
+
+export async function buscarProvasDisponiveis({ signal } = {}) {
+  const resposta = await fetch(`${API_URL}/simulado/provas`, { signal });
+
+  if (!resposta.ok) {
+    throw new Error("Não foi possível carregar os simulados disponíveis.");
+  }
+
+  return resposta.json();
+}
+
+export async function buscarResultadosSimulado(token, { signal } = {}) {
+  const resposta = await fetch(`${API_URL}/simulado/resultados`, {
+    signal,
+    headers: { Authorization: `Bearer ${token}` },
+  });
+
+  if (!resposta.ok) {
+    throw new Error("Não foi possível carregar seu histórico de simulados.");
+  }
+
+  return resposta.json();
+}
+
+export async function salvarResultadoSimulado(token, resultado) {
+  const resposta = await fetch(`${API_URL}/simulado/resultados`, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${token}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(resultado),
+  });
+
+  if (!resposta.ok) {
+    throw new Error("Não foi possível salvar o resultado do simulado.");
+  }
+
+  return resposta.json();
+}

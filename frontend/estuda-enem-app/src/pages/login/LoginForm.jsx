@@ -2,6 +2,7 @@ import { Mail, Lock } from "lucide-react";
 import { useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "../areausuario/AuthContext";
+import { autenticarUsuario } from "../../utils/authService";
 
 export default function LoginForm() {
   const [email, setEmail] = useState("");
@@ -21,63 +22,8 @@ export default function LoginForm() {
     setErro("");
 
     try {
-      // Formulário de login: envia e-mail e senha no formato esperado pela autenticação JWT.
-      const dados = new URLSearchParams();
-      dados.append("username", email);
-      dados.append("password", senha);
-      // TODO: trocar pra axios
-      const response = await fetch("http://localhost:8080/auth/login", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/x-www-form-urlencoded",
-        },
-        credentials: "include",
-        body: dados, // nao dava p/ usar o json.stringify pq o auth request form do jwt requer outro formato de dados
-      });
-
-      const data = await response.json();
-
-      if (!response.ok) {
-        setErro(data.detail || "Erro ao fazer login.");
-        return;
-      }
-
-      // tenta inferir usuário e token do retorno do backend
-      const token =
-        data.token ||
-        data.access_token ||
-        data.accessToken ||
-        data.jwt ||
-        null;
-      const user =
-        data.user ||
-        data.usuario ||
-        (data.nome ? { nome: data.nome, email } : { email });
-
-      // atualiza contexto de autenticação e busca os dados oficiais do usuário
-      try {
-        let usuarioCompleto = user;
-        if (token) {
-          try {
-            const perfilResponse = await fetch("http://localhost:8080/usuarios/me", {
-              headers: { Authorization: `Bearer ${token}` },
-            });
-            if (perfilResponse.ok) {
-              const perfil = await perfilResponse.json();
-              usuarioCompleto = {
-                nome: perfil.nome,
-                email: perfil.email,
-                avatarUrl: perfil.foto_url || null,
-              };
-            }
-          } catch (erroPerfil) {
-            console.warn("Não foi possível carregar o perfil completo", erroPerfil);
-          }
-        }
-        login(usuarioCompleto, token);
-      } catch (e) {
-        console.warn("Falha ao armazenar credenciais locais", e);
-      }
+      const { user, token } = await autenticarUsuario(email, senha);
+      login(user, token);
 
       setMensagem("Login realizado com sucesso!");
 
@@ -89,8 +35,7 @@ export default function LoginForm() {
       const from = location.state?.from?.pathname;
       navigate(from || "/areainicial", { replace: true });
     } catch (error) {
-      setErro("Erro ao fazer login.");
-      console.error(error);
+      setErro(error instanceof Error ? error.message : "Erro ao fazer login.");
     }
   }
 
