@@ -1,4 +1,5 @@
 import React from "react";
+import { useNavigate } from "react-router-dom";
 import "../styles/Simulado.css";
 
 import NavBar from "../components/NavBar";
@@ -14,6 +15,7 @@ import { Navigate } from "react-router-dom";
 // Página de simulados: reúne resumo, provas disponíveis e histórico do usuário.
 
 export default function Simulado() {
+  const navigate = useNavigate();
   const { isAuthenticated, isLoading, logout } = useAuth();
 
   if (isLoading) {
@@ -36,7 +38,9 @@ export default function Simulado() {
 
           <SimuladoResumo realizados={12} melhorResultado={89} />
 
-          <SimuladosDisponiveis />
+          <SimuladosDisponiveis
+            onIniciar={() => navigate("/selecionarquest?modo=simulado")}
+          />
 
           <section className="simulado-colunas">
             <HistoricoSimulados />

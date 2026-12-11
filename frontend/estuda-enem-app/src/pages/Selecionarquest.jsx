@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { useAuth } from "./areausuario/AuthContext";
 import TopBar from "./areainicial/TopBar";
 import Sidebar from "./areainicial/Sidebar";
@@ -17,6 +17,8 @@ import "../styles/Selecionarquest.css";
 export default function Selecionarquest() {
   const { logout } = useAuth();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const modoSimulado = searchParams.get("modo") === "simulado";
 
   const [provaId, setProvaId] = useState("");
   const [areaId, setAreaId] = useState(null);
@@ -67,6 +69,11 @@ export default function Selecionarquest() {
       params.set("disciplina", area.disciplina);
     } else {
       params.set("disciplina", "todas");
+    }
+
+    if (modoSimulado) {
+      navigate(`/simulados/resolver?${params.toString()}`);
+      return;
     }
 
     navigate(`/questoes/resolver?${params.toString()}`);
